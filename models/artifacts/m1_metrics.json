@@ -1,0 +1,297 @@
+{
+  "AI_ML": {
+    "subject": "AI_ML",
+    "display_name": "AI & Machine Learning",
+    "total_samples": 40018,
+    "real_samples": 18,
+    "train_samples": 28012,
+    "test_samples": 8004,
+    "num_features": 40,
+    "feature_names": [
+      "year_norm",
+      "prior_course_norm",
+      "time_norm",
+      "year_x_prior",
+      "branch_cse_aiml",
+      "branch_cse_core",
+      "branch_data_science",
+      "branch_other_eng",
+      "confidence_norm",
+      "diff_math",
+      "diff_conceptual",
+      "diff_implement",
+      "diff_nn_dl",
+      "diff_end_to_end",
+      "diff_tuning",
+      "diff_metrics",
+      "diff_preproc",
+      "difficult_topic_count",
+      "goal_grades",
+      "goal_portfolio",
+      "goal_jobs",
+      "goal_research",
+      "goal_interest",
+      "goal_count",
+      "style_video",
+      "style_hands_on",
+      "style_projects",
+      "style_reading",
+      "style_quizzes",
+      "style_live",
+      "app_cv",
+      "app_recsys",
+      "app_timeseries",
+      "app_tabular",
+      "app_genai",
+      "app_anomaly",
+      "app_interest_count",
+      "has_math_challenge",
+      "has_impl_challenge",
+      "has_concept_challenge"
+    ],
+    "skill_names": [
+      "Python Programming for Data Tasks",
+      "Mathematics for ML (Linear Algebra, Probability, Calculus)",
+      "Classical ML Algorithms (Regression, Trees, SVM, k-NN)",
+      "Model Evaluation & Cross-Validation",
+      "Neural Networks (MLP, CNN, RNN Basics)",
+      "Deep Learning Frameworks (TensorFlow / PyTorch / Keras)",
+      "Building End-to-End AI/ML Applications"
+    ],
+    "training_seconds": 137.22,
+    "models": {
+      "HistGradientBoostingRegressor": {
+        "mae": 0.1443,
+        "rmse": 0.1779,
+        "r2": 0.5847,
+        "tier_accuracy": 0.7328,
+        "within_1pt_accuracy": 0.8395,
+        "binary_mastery_accuracy": 0.813,
+        "roc_auc": 0.9108
+      },
+      "RandomForestRegressor": {
+        "mae": 0.1455,
+        "rmse": 0.1798,
+        "r2": 0.5757,
+        "tier_accuracy": 0.7286,
+        "within_1pt_accuracy": 0.8368,
+        "binary_mastery_accuracy": 0.8123,
+        "roc_auc": 0.908
+      },
+      "TransformerKT_ColdStart": {
+        "mae": 0.1452,
+        "rmse": 0.1792,
+        "r2": 0.5788,
+        "tier_accuracy": 0.7291,
+        "within_1pt_accuracy": 0.8379,
+        "binary_mastery_accuracy": 0.8115,
+        "roc_auc": 0.909
+      },
+      "TransformerKT_Sequential_2Checkpoints": {
+        "mae": 0.0942,
+        "rmse": 0.1383,
+        "r2": 0.7497,
+        "tier_accuracy": 0.8371,
+        "within_1pt_accuracy": 0.9101,
+        "binary_mastery_accuracy": 0.8659,
+        "roc_auc": 0.9481
+      },
+      "TransformerKT_Sequential_4Checkpoints": {
+        "mae": 0.054,
+        "rmse": 0.1024,
+        "r2": 0.8627,
+        "tier_accuracy": 0.9038,
+        "within_1pt_accuracy": 0.9534,
+        "binary_mastery_accuracy": 0.9123,
+        "roc_auc": 0.9716
+      },
+      "TransformerKT_UnobservedOnly_After4Checkpoints": {
+        "mae": 0.126,
+        "rmse": 0.1564,
+        "r2": 0.6796,
+        "tier_accuracy": 0.7801,
+        "within_1pt_accuracy": 0.8912,
+        "binary_mastery_accuracy": 0.7953,
+        "roc_auc": 0.9261
+      }
+    },
+    "real_student_validation": {
+      "count": 18,
+      "hist_gradient_boosting": {
+        "mae": 0.1586,
+        "rmse": 0.1952,
+        "r2": 0.5738,
+        "tier_accuracy": 0.8333,
+        "within_1pt_accuracy": 0.8254,
+        "binary_mastery_accuracy": 0.8175,
+        "roc_auc": 0.9218
+      },
+      "transformer_kt_cold_start": {
+        "mae": 0.158,
+        "rmse": 0.1959,
+        "r2": 0.5703,
+        "tier_accuracy": 0.8333,
+        "within_1pt_accuracy": 0.8333,
+        "binary_mastery_accuracy": 0.8016,
+        "roc_auc": 0.9155
+      },
+      "transformer_kt_4skill_seq": {
+        "mae": 0.0623,
+        "rmse": 0.1217,
+        "r2": 0.8636,
+        "tier_accuracy": 0.8889,
+        "within_1pt_accuracy": 0.9048,
+        "binary_mastery_accuracy": 0.8889,
+        "roc_auc": 0.9603
+      }
+    }
+  },
+  "NLP": {
+    "subject": "NLP",
+    "display_name": "Natural Language Processing (NLP)",
+    "total_samples": 50011,
+    "real_samples": 11,
+    "train_samples": 35007,
+    "test_samples": 10003,
+    "num_features": 41,
+    "feature_names": [
+      "year_norm",
+      "prior_course_norm",
+      "time_norm",
+      "year_x_prior",
+      "branch_cse_aiml",
+      "branch_cse_core",
+      "branch_data_science",
+      "branch_other_eng",
+      "confidence_norm",
+      "diff_preproc",
+      "diff_bow_tfidf",
+      "diff_embeddings",
+      "diff_seq_models",
+      "diff_transformers",
+      "diff_end_to_end",
+      "diff_multilingual",
+      "diff_topic",
+      "difficult_topic_count",
+      "goal_grades",
+      "goal_portfolio",
+      "goal_jobs",
+      "goal_research",
+      "goal_interest",
+      "goal_count",
+      "style_video",
+      "style_hands_on",
+      "style_projects",
+      "style_reading",
+      "style_quizzes",
+      "style_live",
+      "app_sentiment",
+      "app_classification",
+      "app_ner",
+      "app_qa",
+      "app_summarization",
+      "app_chatbots",
+      "app_mt",
+      "app_interest_count",
+      "has_math_challenge",
+      "has_impl_challenge",
+      "has_concept_challenge"
+    ],
+    "skill_names": [
+      "Python Programming for Data Tasks",
+      "Text Preprocessing (Tokenization, Stemming, Lemmatization)",
+      "Bag-of-Words & TF-IDF Representations",
+      "Word Embeddings (Word2Vec, GloVe, fastText)",
+      "Sequence Models (RNN, LSTM, GRU)",
+      "Transformers & Attention Mechanisms",
+      "Building End-to-End NLP Applications"
+    ],
+    "training_seconds": 187.71,
+    "models": {
+      "HistGradientBoostingRegressor": {
+        "mae": 0.1405,
+        "rmse": 0.1738,
+        "r2": 0.6046,
+        "tier_accuracy": 0.7512,
+        "within_1pt_accuracy": 0.8495,
+        "binary_mastery_accuracy": 0.8098,
+        "roc_auc": 0.9136
+      },
+      "RandomForestRegressor": {
+        "mae": 0.1422,
+        "rmse": 0.176,
+        "r2": 0.5948,
+        "tier_accuracy": 0.744,
+        "within_1pt_accuracy": 0.8433,
+        "binary_mastery_accuracy": 0.8066,
+        "roc_auc": 0.911
+      },
+      "TransformerKT_ColdStart": {
+        "mae": 0.1423,
+        "rmse": 0.1758,
+        "r2": 0.5955,
+        "tier_accuracy": 0.7408,
+        "within_1pt_accuracy": 0.8444,
+        "binary_mastery_accuracy": 0.8096,
+        "roc_auc": 0.9109
+      },
+      "TransformerKT_Sequential_2Checkpoints": {
+        "mae": 0.0905,
+        "rmse": 0.1325,
+        "r2": 0.7699,
+        "tier_accuracy": 0.8559,
+        "within_1pt_accuracy": 0.9225,
+        "binary_mastery_accuracy": 0.8647,
+        "roc_auc": 0.9535
+      },
+      "TransformerKT_Sequential_4Checkpoints": {
+        "mae": 0.0526,
+        "rmse": 0.0996,
+        "r2": 0.8696,
+        "tier_accuracy": 0.9063,
+        "within_1pt_accuracy": 0.9576,
+        "binary_mastery_accuracy": 0.9209,
+        "roc_auc": 0.9765
+      },
+      "TransformerKT_UnobservedOnly_After4Checkpoints": {
+        "mae": 0.1228,
+        "rmse": 0.1521,
+        "r2": 0.6958,
+        "tier_accuracy": 0.7927,
+        "within_1pt_accuracy": 0.9011,
+        "binary_mastery_accuracy": 0.8155,
+        "roc_auc": 0.9358
+      }
+    },
+    "real_student_validation": {
+      "count": 11,
+      "hist_gradient_boosting": {
+        "mae": 0.1464,
+        "rmse": 0.1926,
+        "r2": 0.4624,
+        "tier_accuracy": 0.9091,
+        "within_1pt_accuracy": 0.8442,
+        "binary_mastery_accuracy": 0.7013,
+        "roc_auc": 0.7844
+      },
+      "transformer_kt_cold_start": {
+        "mae": 0.1573,
+        "rmse": 0.2001,
+        "r2": 0.416,
+        "tier_accuracy": 0.8182,
+        "within_1pt_accuracy": 0.7662,
+        "binary_mastery_accuracy": 0.6753,
+        "roc_auc": 0.7976
+      },
+      "transformer_kt_4skill_seq": {
+        "mae": 0.0517,
+        "rmse": 0.1013,
+        "r2": 0.8585,
+        "tier_accuracy": 1.0,
+        "within_1pt_accuracy": 0.9481,
+        "binary_mastery_accuracy": 0.8442,
+        "roc_auc": 0.9416
+      }
+    }
+  }
+}

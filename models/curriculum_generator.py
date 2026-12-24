@@ -23,8 +23,16 @@ if not API_KEY:
 client = Groq(api_key=API_KEY)
 
 
-def build_prompt(course_title, level, duration_weeks, objectives, industry_skills=None, student_proficiency_notes=None):
-    """Builds a structured prompt instructing the LLM to return clean JSON with industry skill alignment."""
+def build_prompt(
+    course_title,
+    level,
+    duration_weeks,
+    objectives,
+    industry_skills=None,
+    student_proficiency_notes=None,
+    proficiency_result=None,
+):
+    """Builds a structured prompt instructing the LLM to return clean JSON aligned with learner proficiency and industry skills."""
     skills_context = ""
     if industry_skills:
         if isinstance(industry_skills, list):
@@ -34,11 +42,25 @@ def build_prompt(course_title, level, duration_weeks, objectives, industry_skill
         skills_context = f"\nTarget Industry In-Demand Skills to Integrate: {skills_str}"
 
     proficiency_context = ""
+    if proficiency_result:
+        mastery_lines = ", ".join(
+            [f"{k}: {v:.2f}" for k, v in proficiency_result.get("skill_mastery_vector", {}).items()]
+        )
+        weak_str = ", ".join(proficiency_result.get("weak_skills", [])) or "None"
+        strong_str = ", ".join(proficiency_result.get("strong_skills", [])) or "None"
+        proficiency_context = (
+            f"\nLearner Proficiency Estimation Output (Skill Mastery Vector in [0,1]): {mastery_lines}"
+            f"\nEstimated Learner Level: {proficiency_result.get('estimated_level')} "
+            f"(Overall Mastery: {proficiency_result.get('overall_mastery', 0):.2f})"
+            f"\nWeak/Gap Skills Requiring Foundational Scaffolding: {weak_str}"
+            f"\nStrong/Mastered Skills for Acceleration: {strong_str}"
+            f"\nLearner Profile Summary: {proficiency_result.get('textual_learner_profile', '')}"
+        )
     if student_proficiency_notes:
-        proficiency_context = f"\nTarget Learner Background / Prior Proficiency (M1 Input): {student_proficiency_notes}"
+        proficiency_context += f"\nEducator / Learner Background Notes: {student_proficiency_notes}"
 
     prompt = f"""
-You are an expert curriculum designer. Generate a structured, highly effective, and industry-aligned course curriculum based on the following parameters.
+You are an expert curriculum designer. Generate a structured, highly effective, learner-adaptive, and industry-aligned course curriculum based on the following parameters.
 
 Course Title: {course_title}
 Academic Level / Learner Profile: {level}{proficiency_context}
@@ -63,6 +85,7 @@ Return ONLY valid JSON (no markdown code blocks, no preamble, no explanation) in
     }}
   ],
   "project_ideas": ["string", "string", ...],
+  "learner_adaptation_summary": "string explaining how module difficulty, prerequisites, and pacing were adapted to the learner's skill mastery vector",
   "industry_skill_alignment": {{
     "skills_integrated": ["string", ...],
     "alignment_summary": "string explaining how the curriculum meets industry demands"
@@ -72,14 +95,30 @@ Return ONLY valid JSON (no markdown code blocks, no preamble, no explanation) in
 Make sure:
 1. The number of modules matches the duration in weeks (one module per week).
 2. Industry skills are naturally embedded into weekly topics and learning outcomes.
-3. The content difficulty directly matches the specified academic level and learner profile.
+3. The content difficulty directly adapts to the learner's skill mastery vector: allocate foundational/remedial scaffolding to weak skills and deeper project work to strong skills.
 """
     return prompt.strip()
 
 
-def generate_curriculum(course_title, level, duration_weeks, objectives, industry_skills=None, student_proficiency_notes=None):
+def generate_curriculum(
+    course_title,
+    level,
+    duration_weeks,
+    objectives,
+    industry_skills=None,
+    student_proficiency_notes=None,
+    proficiency_result=None,
+):
     """Calls the Groq API and returns the parsed curriculum as a Python dict."""
-    prompt = build_prompt(course_title, level, duration_weeks, objectives, industry_skills, student_proficiency_notes)
+    prompt = build_prompt(
+        course_title,
+        level,
+        duration_weeks,
+        objectives,
+        industry_skills,
+        student_proficiency_notes,
+        proficiency_result,
+    )
 
     candidate_models = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 
